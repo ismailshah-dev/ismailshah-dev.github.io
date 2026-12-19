@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ismail Shah — Full-Stack & Backend Developer crafting fast, intelligent web and mobile applications across C#, .NET, SQL Server, JavaScript, and modern AI stacks." />
+  <meta name="theme-color" content="#060912" />
+  <title>Ismail Shah — Full-Stack &amp; Backend Engineer</title>
+
+  <!-- Typography: Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+        "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/+esm"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Smooth Intro Curtain -->
+  <div class="intro-curtain" id="intro-curtain" aria-hidden="true">
+    <div class="curtain-inner">
+      <span class="curtain-name">Ismail Shah</span>
+      <span class="curtain-role">Full-Stack &amp; Backend Engineer</span>
+    </div>
+  </div>
+
+  <!-- Subtle Non-Glare Ring Cursor & Project Follower Pill (Desktop Fine Pointer Only) -->
+  <div class="soft-cursor" id="soft-cursor" aria-hidden="true"></div>
+  <div class="project-cursor-pill" id="project-cursor-pill" aria-hidden="true">Inspect Case ↗</div>
+
+  <!-- Fixed Full-Bleed Real-Time 3D WebGL Canvas -->
+  <div class="webgl-stage" aria-hidden="true">
+    <canvas id="webgl-canvas"></canvas>
+    <div class="ambient-vignette"></div>
+  </div>
+
+  <!-- Scroll Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-pill" id="toast-pill" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- Deep-Dive Engineering Case Study Modal -->
+  <div class="case-modal-backdrop" id="case-modal-backdrop" hidden>
+    <div class="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-modal-title">
+      <div class="case-modal-header">
+        <span class="mono-pill" id="case-modal-tag">01 / CASE STUDY</span>
+        <button type="button" class="modal-close-btn" id="case-modal-close" aria-label="Close Case Study">
+          <span>Close</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="case-modal-body">
+        <h3 class="case-modal-title" id="case-modal-title">Project Title</h3>
+        <p class="case-modal-lead" id="case-modal-lead"></p>
+
+        <div class="case-arch-flow" id="case-modal-flow"></div>
+
+        <div class="case-two-col">
+          <div>
+            <h4 class="case-subhead">Engineering Highlights</h4>
+            <ul class="case-bullet-list" id="case-modal-bullets"></ul>
+          </div>
+          <div>
+            <h4 class="case-subhead">Implementation Snapshot</h4>
+            <pre class="case-code-box"><code id="case-modal-code"></code></pre>
+          </div>
+        </div>
+
+        <div class="case-modal-footer">
+          <div class="case-stack-pills" id="case-modal-stack"></div>
+          <div class="case-cta-group" id="case-modal-actions"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Responsive Floating Navigation -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="status-led"></span>
+        <span>Ismail Shah</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#work" class="nav-item">Work</a>
+        <a href="#architecture-lab" class="nav-item">Code Lab</a>
+        <a href="#process" class="nav-item">Services</a>
+        <a href="#about" class="nav-item">About</a>
+        <a href="#contact" class="nav-item">Contact</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="./assets/resume.html" target="_blank" rel="noopener" class="pill-btn pill-light nav-resume-desktop magnetic">
+          <span>1-Page Resume</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle (>= 44x44px touch target) -->
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+        >
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="mobile-nav-links">
+        <a href="#work" class="mobile-nav-link">Selected Work</a>
+        <a href="#architecture-lab" class="mobile-nav-link">Code &amp; SQL Lab</a>
+        <a href="#process" class="mobile-nav-link">Services &amp; Process</a>
+        <a href="#about" class="mobile-nav-link">About &amp; Journey</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+      </div>
+      <div class="mobile-nav-actions">
+        <a href="./assets/resume.html" target="_blank" rel="noopener" class="pill-btn pill-gold">
+          <span>View 1-Page Resume</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+          </svg>
+        </a>
+        <div class="mobile-social-row">
+          <a href="https://github.com/ismailshah-dev" target="_blank" rel="noopener" class="pill-btn pill-outline">GitHub</a>
+          <a href="https://www.linkedin.com/in/ismailshah-dev/" target="_blank" rel="noopener" class="pill-btn pill-outline">LinkedIn</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="smooth-content">
+    <!-- ===================================================================
+         ACT 01. EDITORIAL HERO + TELEMETRY METRICS STRIP
+    ==================================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="container hero-layout">
+        <div class="hero-text-col readability-scrim" id="hero-zoom-copy">
+          <div class="availability-tag hero-reveal">
+            <span class="status-led"></span>
+            <span>Karachi, PK &mdash; Open to Onsite, Hybrid &amp; Remote Roles</span>
+          </div>
+
+          <h1 class="hero-heading">
+            <span class="line-mask"><span class="line-inner">Crafting fast,</span></span>
+            <span class="line-mask"><span class="line-inner"><em class="serif-accent">intelligent</em> software</span></span>
+            <span class="line-mask"><span class="line-inner">across any stack.</span></span>
+          </h1>
+
+          <p class="hero-description hero-reveal">
+            I’m <strong>Ismail Shah</strong>, a Full-Stack &amp; Backend Developer combining solid engineering fundamentals in <strong>C#, .NET, SQL Server, and JavaScript</strong> with <strong>AI-accelerated workflows</strong> to build, debug, and ship web &amp; mobile products that feel effortless.
+          </p>
+
+          <div class="hero-actions hero-reveal">
+            <a href="#work" class="pill-btn pill-gold magnetic">
+              <span>Explore Selected Work</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+            </a>
+
+            <div class="hero-secondary-btns">
+              <a href="https://github.com/ismailshah-dev" target="_blank" rel="noopener" class="pill-btn pill-outline magnetic">
+                <span>GitHub</span>
+              </a>
+              <a href="https://www.linkedin.com/in/ismailshah-dev/" target="_blank" rel="noopener" class="pill-btn pill-outline magnetic">
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Detailed Engineering Snapshot Metrics -->
+          <div class="hero-stats-strip hero-reveal">
+            <div class="hero-stat-item">
+              <span class="stat-num">2+ Yrs</span>
+              <span class="stat-label">Hands-On Coding</span>
+            </div>
+            <div class="hero-stat-item">
+              <span class="stat-num">C# &bull; .NET</span>
+              <span class="stat-label">SQL Server Core</span>
+            </div>
+            <div class="hero-stat-item">
+              <span class="stat-num">Any Stack</span>
+              <span class="stat-label">AI-Assisted Builds</span>
+            </div>
+            <div class="hero-stat-item">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Bug-Fix Ownership</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Open 3D Interactive Space -->
+        <div class="hero-sculpture-space" id="sculpture-zone" aria-label="Interactive 3D Sculpture">
+          <div class="sculpture-hud-chip">
+            <span class="chip-dot"></span>
+            <span>Scroll to dive &bull; Drag 3D core to spin</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VELOCITY-REACTIVE KINETIC MARQUEE RIBBON
+    ==================================================================== -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track">
+        <div class="marquee-group">
+          <span>Full-Stack Architecture</span><i class="star">✦</i>
+          <span>C# &amp; .NET</span><i class="star">✦</i>
+          <span>Microsoft SQL Server</span><i class="star">✦</i>
+          <span>JavaScript &amp; WebGL</span><i class="star">✦</i>
+          <span>AI-Accelerated Apps</span><i class="star">✦</i>
+          <span>Stack-Agnostic Delivery</span><i class="star">✦</i>
+        </div>
+        <div class="marquee-group">
+          <span>Full-Stack Architecture</span><i class="star">✦</i>
+          <span>C# &amp; .NET</span><i class="star">✦</i>
+          <span>Microsoft SQL Server</span><i class="star">✦</i>
+          <span>JavaScript &amp; WebGL</span><i class="star">✦</i>
+          <span>AI-Accelerated Apps</span><i class="star">✦</i>
+          <span>Stack-Agnostic Delivery</span><i class="star">✦</i>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         ACT 02. PINNED 3D CAMERA PORTAL ZOOM-THROUGH SEQUENCE
+    ==================================================================== -->
+    <section id="portal-stage" class="portal-section" aria-label="Engineering Philosophy">
+      <div class="portal-viewport">
+        <div class="portal-ring-hud" id="portal-ring-hud" aria-hidden="true"></div>
+
+        <div class="portal-slide" data-portal-slide="0">
+          <span class="eyebrow">01 / Architecture</span>
+          <h2 class="portal-headline">
+            Backend <em class="serif-accent">precision</em><br />
+            in C#, .NET &amp; SQL.
+          </h2>
+          <p class="portal-caption">Normalized relational schemas, clean REST contracts &amp; structured data flows.</p>
+        </div>
+
+        <div class="portal-slide" data-portal-slide="1">
+          <span class="eyebrow">02 / Velocity</span>
+          <h2 class="portal-headline">
+            AI-accelerated <em class="serif-accent">polyglot</em><br />
+            web &amp; mobile apps.
+          </h2>
+          <p class="portal-caption">Unbound by a single language—shipping production features across modern stacks rapidly.</p>
+        </div>
+
+        <div class="portal-slide" data-portal-slide="2">
+          <span class="eyebrow">03 / Ownership</span>
+          <h2 class="portal-headline">
+            Relentless debugging.<br />
+            <em class="serif-accent">Production</em> ready.
+          </h2>
+          <p class="portal-caption">Tracing root causes, edge cases, and mobile breakpoints until every flow is rock-solid.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 03. SELECTED WORK (Detailed Architectural Previews + Case Studies)
+    ==================================================================== -->
+    <section id="work" class="work-section">
+      <div class="container">
+        <div class="section-intro zoom-heading-block">
+          <span class="eyebrow">01 // Selected Engineering Work</span>
+          <h2 class="display-heading">
+            Engineered for <em class="serif-accent">clarity,</em><br />
+            speed &amp; real-world impact.
+          </h2>
+        </div>
+
+        <div class="work-deck" id="work-list">
+          <!-- Project 01: Sweet Heaven -->
+          <article class="work-card-3d" data-mood="0" data-case="0">
+            <div class="work-card-inner">
+              <div class="work-visual-box vis-gold">
+                <div class="vis-grid-lines" aria-hidden="true"></div>
+                <div class="vis-top-row">
+                  <span class="vis-num">01</span>
+                  <span class="vis-telemetry">12 VIEWS &bull; GH PAGES</span>
+                </div>
+                <!-- Mini Storefront UI Schematic -->
+                <div class="mini-ui-window" aria-hidden="true">
+                  <div class="mini-ui-bar">
+                    <span><i></i><i></i><i></i></span>
+                    <span class="mini-url">sweet-heaven / checkout</span>
+                  </div>
+                  <div class="mini-ui-grid">
+                    <div class="mini-prod-card"></div>
+                    <div class="mini-prod-card"></div>
+                    <div class="mini-prod-card"></div>
+                  </div>
+                  <div class="mini-ui-footer">
+                    <span>Catalog &amp; Catering</span>
+                    <span class="mini-accent">Cart (3) &rarr;</span>
+                  </div>
+                </div>
+                <span class="vis-tag">Multi-Page E-Commerce</span>
+              </div>
+
+              <div class="work-card-body">
+                <div class="work-title-row">
+                  <h3 class="work-title">Sweet Heaven — Artisanal Patisserie</h3>
+                  <span class="work-pill-live">Live Production</span>
+                </div>
+                <p class="work-desc">
+                  A 12-page artisanal patisserie e-commerce storefront featuring browsable product categories, bespoke catering &amp; event packages, curated gift hampers, customer care flows, and an interactive cart checkout.
+                </p>
+                <ul class="work-feature-list">
+                  <li>12 semantic HTML5 views (`index`, `catalog`, `checkout`, `catering`, `events`, `gift-hampers`)</li>
+                  <li>Interactive vanilla JavaScript shopping cart state &amp; responsive mobile-first layout</li>
+                </ul>
+                <div class="work-meta-tags">
+                  <span>HTML5</span>
+                  <span>CSS3</span>
+                  <span>JavaScript</span>
+                  <span>Responsive UI</span>
+                  <span>GitHub Pages</span>
+                </div>
+                <div class="work-links">
+                  <a href="https://ismailshah-dev.github.io/bakers/" target="_blank" rel="noopener" class="pill-btn pill-gold magnetic">
+                    <span>Live Site</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" /></svg>
+                  </a>
+                  <button type="button" class="pill-btn pill-outline case-trigger magnetic" data-case="0">
+                    <span>Case Study</span>
+                  </button>
+                  <a href="https://github.com/ismailshah-dev/bakers" target="_blank" rel="noopener" class="pill-btn pill-outline magnetic">
+                    <span>GitHub</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02: Full-Stack AI Workspace -->
+          <article class="work-card-3d" data-mood="1" data-case="1">
+            <div class="work-card-inner">
+              <div class="work-visual-box vis-slate">
+                <div class="vis-grid-lines" aria-hidden="true"></div>
+                <div class="vis-top-row">
+                  <span class="vis-num">02</span>
+                  <span class="vis-telemetry">REST + LLM STREAM</span>
+                </div>
+                <!-- Mini AI Pipeline Schematic -->
+                <div class="mini-ui-window" aria-hidden="true">
+                  <div class="mini-ui-bar">
+                    <span><i></i><i></i><i></i></span>
+                    <span class="mini-url">orion-chat // stream:200</span>
+                  </div>
+                  <div class="mini-stream-lines">
+                    <span class="s-line w-85"></span>
+                    <span class="s-line w-65"></span>
+                    <span class="s-line w-92 pulse-line"></span>
+                  </div>
+                  <div class="mini-ui-footer">
+                    <span>State Sync: Active</span>
+                    <span class="mini-accent">Retry Guard &check;</span>
+                  </div>
+                </div>
+                <span class="vis-tag">Full-Stack AI Engine</span>
+              </div>
+
+              <div class="work-card-body">
+                <div class="work-title-row">
+                  <h3 class="work-title">Orion Chat — Full-Stack AI App</h3>
+                  <span class="work-pill-tag">AI &amp; Full-Stack</span>
+                </div>
+                <p class="work-desc">
+                  An ultra-responsive full-stack AI web application engineered end-to-end with dynamic prompt orchestration, real-time client-server state synchronization, defensive error recovery, and fluid mobile ergonomics.
+                </p>
+                <ul class="work-feature-list">
+                  <li>Asynchronous REST API pipeline with loading skeletons, timeout guards, and graceful retry</li>
+                  <li>Fluid mobile-to-desktop workspace UI engineered down to 320px viewports</li>
+                </ul>
+                <div class="work-meta-tags">
+                  <span>Full-Stack</span>
+                  <span>AI Integration</span>
+                  <span>REST APIs</span>
+                  <span>State Management</span>
+                  <span>Responsive UX</span>
+                </div>
+                <div class="work-links">
+                  <button type="button" class="pill-btn pill-gold case-trigger magnetic" data-case="1">
+                    <span>Case Study</span>
+                  </button>
+                  <a href="https://github.com/ismailshah-dev" target="_blank" rel="noopener" class="pill-btn pill-outline magnetic">
+                    <span>GitHub</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" /></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03: C# / .NET & SQL Server Core -->
+          <article class="work-card-3d" data-mood="2" data-case="2">
+            <div class="work-card-inner">
+              <div class="work-visual-box vis-bronze">
+                <div class="vis-grid-lines" aria-hidden="true"></div>
+                <div class="vis-top-row">
+                  <span class="vis-num">03</span>
+                  <span class="vis-telemetry">T-SQL &bull; ACID</span>
+                </div>
+                <!-- Mini Relational Schema Schematic -->
+                <div class="mini-ui-window" aria-hidden="true">
+                  <div class="mini-ui-bar">
+                    <span><i></i><i></i><i></i></span>
+                    <span class="mini-url">sqlserver // dbo.Orders</span>
+                  </div>
+                  <div class="mini-schema-row">
+                    <span class="schema-node">API</span>
+                    <span class="schema-arrow">&harr;</span>
+                    <span class="schema-node">.NET</span>
+                    <span class="schema-arrow">&harr;</span>
+                    <span class="schema-node node-gold">SQL</span>
+                  </div>
+                  <div class="mini-ui-footer">
+                    <span>FK Integrity + XML</span>
+                    <span class="mini-accent">200 OK</span>
+                  </div>
+                </div>
+                <span class="vis-tag">C# / .NET + SQL Core</span>
+              </div>
+
+              <div class="work-card-body">
+                <div class="work-title-row">
+                  <h3 class="work-title">Enterprise Order &amp; Inventory Core</h3>
+                  <span class="work-pill-tag">Backend Architecture</span>
+                </div>
+                <p class="work-desc">
+                  Database-backed backend system built on C#, .NET, and Microsoft SQL Server featuring normalized relational tables, parameterized T-SQL stored procedures, strict validation, and XML data pipelines.
+                </p>
+                <ul class="work-feature-list">
+                  <li>Normalized 3NF relational schema in SQL Server with indexed foreign keys &amp; ACID transactions</li>
+                  <li>Clean C# / .NET domain layer with DTO validation and structured XML import/export support</li>
+                </ul>
+                <div class="work-meta-tags">
+                  <span>C#</span>
+                  <span>.NET / ASP.NET</span>
+                  <span>SQL Server</span>
+                  <span>T-SQL</span>
+                  <span>XML</span>
+                </div>
+                <div class="work-links">
+                  <button type="button" class="pill-btn pill-gold case-trigger magnetic" data-case="2">
+                    <span>Case Study</span>
+                  </button>
+                  <a href="https://github.com/ismailshah-dev" target="_blank" rel="noopener" class="pill-btn pill-outline magnetic">
+                    <span>GitHub</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" /></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 04: Fluid 3D Creative Portfolio -->
+          <article class="work-card-3d" data-mood="3" data-case="3">
+            <div class="work-card-inner">
+              <div class="work-visual-box vis-onyx">
+                <div class="vis-grid-lines" aria-hidden="true"></div>
+                <div class="vis-top-row">
+                  <span class="vis-num">04</span>
+                  <span class="vis-telemetry">60 FPS &bull; GLSL</span>
+                </div>
+                <div class="mini-ui-window" aria-hidden="true">
+                  <div class="mini-ui-bar">
+                    <span><i></i><i></i><i></i></span>
+                    <span class="mini-url">webgl // simplex3d.glsl</span>
+                  </div>
+                  <div class="mini-schema-row">
+                    <span class="schema-node">Lenis</span>
+                    <span class="schema-arrow">&rarr;</span>
+                    <span class="schema-node">GSAP</span>
+                    <span class="schema-arrow">&rarr;</span>
+                    <span class="schema-node node-gold">PBR</span>
+                  </div>
+                  <div class="mini-ui-footer">
+                    <span>72-Tick Bezel + FOV Zoom</span>
+                    <span class="mini-accent">MSAA &check;</span>
+                  </div>
+                </div>
+                <span class="vis-tag">Real-Time WebGL Shaders</span>
+              </div>
+
+              <div class="work-card-body">
+                <div class="work-title-row">
+                  <h3 class="work-title">Fluid 3D Creative Portfolio</h3>
+                  <span class="work-pill-live">Interactive WebGL</span>
+                </div>
+                <p class="work-desc">
+                  Custom GPU simplex-noise matte-satin sculpture with finite-difference surface normal reconstruction, 72-needle instanced chronograph bezel, velocity-reactive camera FOV dolly-zoom, and pinned portal choreography.
+                </p>
+                <ul class="work-feature-list">
+                  <li>Custom vertex shader injected into `MeshPhysicalMaterial` via `onBeforeCompile` at 60 FPS</li>
+                  <li>Zero-build native ES module architecture deployable directly to GitHub Pages</li>
+                </ul>
+                <div class="work-meta-tags">
+                  <span>Three.js PBR</span>
+                  <span>Custom GLSL</span>
+                  <span>Lenis + GSAP</span>
+                  <span>100% Responsive</span>
+                </div>
+                <div class="work-links">
+                  <button type="button" class="pill-btn pill-gold case-trigger magnetic" data-case="3">
+                    <span>Case Study</span>
+                  </button>
+                  <a href="#hero" class="pill-btn pill-outline magnetic">
+                    <span>Back to Top</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 04. INTERACTIVE CODE & SQL ARCHITECTURE LAB
+    ==================================================================== -->
+    <section id="architecture-lab" class="lab-section">
+      <div class="container">
+        <div class="section-block-backdrop lab-zoom-panel">
+          <div class="lab-header">
+            <div>
+              <span class="eyebrow">02 // Under The Hood</span>
+              <h2 class="display-heading">
+                Clean architecture &amp;<br />
+                <em class="serif-accent">production</em> code patterns.
+              </h2>
+            </div>
+            <p class="lab-intro">
+              Inspect real implementation patterns across my core backend stack (<strong>C#, .NET, SQL Server</strong>) and AI-accelerated full-stack pipelines.
+            </p>
+          </div>
+
+          <div class="lab-workspace">
+            <div class="lab-tabs" role="tablist" aria-label="Architecture Code Samples">
+              <button type="button" class="lab-tab active" role="tab" aria-selected="true" data-lab="csharp">
+                <span class="lab-tab-num">01</span>
+                <span class="lab-tab-info">
+                  <strong>C# / .NET Web API</strong>
+                  <small>Async Endpoint &amp; Validation</small>
+                </span>
+              </button>
+              <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="sql">
+                <span class="lab-tab-num">02</span>
+                <span class="lab-tab-info">
+                  <strong>SQL Server (T-SQL)</strong>
+                  <small>ACID Transaction &amp; Joins</small>
+                </span>
+              </button>
+              <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="ai">
+                <span class="lab-tab-num">03</span>
+                <span class="lab-tab-info">
+                  <strong>Full-Stack AI Stream</strong>
+                  <small>Resilient Prompt Pipeline</small>
+                </span>
+              </button>
+              <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="xml">
+                <span class="lab-tab-num">04</span>
+                <span class="lab-tab-info">
+                  <strong>JS / jQuery &amp; XML</strong>
+                  <small>Structured Data Interop</small>
+                </span>
+              </button>
+            </div>
+
+            <div class="lab-editor">
+              <div class="lab-editor-bar">
+                <div class="editor-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span class="editor-filename" id="lab-filename">OrdersController.cs</span>
+                <button type="button" class="copy-code-btn" id="copy-lab-code">Copy Snippet</button>
+              </div>
+              <pre class="lab-pre"><code id="lab-code-display"></code></pre>
+              <div class="lab-notes" id="lab-notes"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 05. 4-PILLAR SERVICES & ENGINEERING PROCESS BENTO
+    ==================================================================== -->
+    <section id="process" class="process-section">
+      <div class="container">
+        <div class="section-intro zoom-process-heading">
+          <span class="eyebrow">03 // What I Deliver</span>
+          <h2 class="display-heading">
+            Built from database schema<br />
+            to <em class="serif-accent">polished</em> interface.
+          </h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="bento-top">
+              <span class="bento-num">01</span>
+              <span class="bento-tag">Backend &amp; Data</span>
+            </div>
+            <h3>C#, .NET &amp; SQL Server Systems</h3>
+            <p>
+              Designing normalized relational databases, writing optimized T-SQL queries &amp; stored procedures, and exposing clean, validated REST APIs and XML data workflows.
+            </p>
+            <div class="bento-chips">
+              <span>C#</span><span>.NET</span><span>SQL Server</span><span>XML</span>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-top">
+              <span class="bento-num">02</span>
+              <span class="bento-tag">Frontend &amp; UX</span>
+            </div>
+            <h3>Responsive Web &amp; Interactive UI</h3>
+            <p>
+              Crafting fast, accessible, mobile-first storefronts and web apps that adapt cleanly from 320px smartphones up to 4K monitors with smooth motion and zero layout jitter.
+            </p>
+            <div class="bento-chips">
+              <span>JavaScript</span><span>HTML5</span><span>CSS3</span><span>jQuery</span>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-top">
+              <span class="bento-num">03</span>
+              <span class="bento-tag">Polyglot Velocity</span>
+            </div>
+            <h3>AI-Accelerated Any-Stack Builds</h3>
+            <p>
+              Combining core software engineering fundamentals with modern AI-assisted workflows to architect and ship web or mobile applications across React, Node, Python, or new stacks rapidly.
+            </p>
+            <div class="bento-chips">
+              <span>Full-Stack AI</span><span>Any Modern Stack</span><span>Rapid MVPs</span>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-top">
+              <span class="bento-num">04</span>
+              <span class="bento-tag">Reliability</span>
+            </div>
+            <h3>Root-Cause Debugging &amp; Polish</h3>
+            <p>
+              Jumping into unfamiliar or broken codebases, reading stack traces and network payloads, isolating edge-case bugs, and delivering clean, tested fixes ready for production.
+            </p>
+            <div class="bento-chips">
+              <span>Bug Diagnosis</span><span>API Integration</span><span>Git / GitHub</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 06. ABOUT, PORTRAIT & ENGINEERING TIMELINE
+    ==================================================================== -->
+    <section id="about" class="about-section">
+      <div class="container">
+        <div class="section-block-backdrop" id="about-zoom-card">
+          <div class="about-layout">
+            <div class="portrait-column">
+              <div class="portrait-stage" id="portrait-clip-stage">
+                <img src="./assets/profile.jpg" alt="Ismail Shah — Full-Stack & Backend Developer" class="studio-portrait" id="portrait-zoom-img" />
+              </div>
+              <div class="portrait-caption">
+                <span>Ismail Shah</span>
+                <span>Karachi, Pakistan (UTC+5)</span>
+              </div>
+            </div>
+
+            <div class="about-copy-column">
+              <span class="eyebrow scroll-fade">04 // About &amp; Journey</span>
+              <h2 class="display-heading scroll-fade">
+                Strong core fundamentals.<br />
+                <em class="serif-accent">Zero</em> language barriers.
+              </h2>
+
+              <p class="lead-paragraph scroll-fade">
+                I’m a 2nd-year student (BIEK) in Karachi with over <strong>two years of hands-on coding experience</strong> across both backend architecture and interactive frontends.
+              </p>
+
+              <p class="body-paragraph scroll-fade">
+                My core hands-on foundation is rooted in <strong>C#, .NET, Microsoft SQL Server, JavaScript, HTML5, CSS3, jQuery, and XML</strong>. What sets my workflow apart is how I combine those fundamentals with <strong>AI-accelerated engineering and relentless manual debugging</strong>—allowing me to step into virtually any modern language or framework, trace complex bugs, and ship complete web or mobile applications fast.
+              </p>
+
+              <div id="capabilities" class="capabilities-row scroll-fade">
+                <div class="cap-group">
+                  <h4>Backend &amp; Data</h4>
+                  <ul>
+                    <li>C# &amp; .NET / ASP.NET</li>
+                    <li>Microsoft SQL Server &amp; T-SQL</li>
+                    <li>Relational Schema Design</li>
+                    <li>RESTful APIs &amp; XML</li>
+                  </ul>
+                </div>
+
+                <div class="cap-group">
+                  <h4>Frontend &amp; Motion</h4>
+                  <ul>
+                    <li>JavaScript (ES6+) &amp; jQuery</li>
+                    <li>Semantic HTML5 &amp; CSS3</li>
+                    <li>Three.js, WebGL &amp; GSAP</li>
+                    <li>Responsive UI Systems</li>
+                  </ul>
+                </div>
+
+                <div class="cap-group">
+                  <h4>Polyglot &amp; AI Delivery</h4>
+                  <ul>
+                    <li>Any Modern Web / App Stack</li>
+                    <li>Full-Stack AI Integration</li>
+                    <li>End-to-End Bug Diagnosis</li>
+                    <li>Git, GitHub &amp; Fast Shipping</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience & Education Timeline -->
+          <div class="journey-timeline scroll-fade">
+            <div class="journey-item">
+              <span class="journey-year">2025 &mdash; Present</span>
+              <div class="journey-detail">
+                <h4>Independent Full-Stack &amp; Backend Developer</h4>
+                <p>Building and deploying responsive full-stack AI web apps, multi-page e-commerce storefronts, and C# / .NET + SQL Server backend systems.</p>
+              </div>
+            </div>
+
+            <div class="journey-item">
+              <span class="journey-year">2025 &mdash; 2027</span>
+              <div class="journey-detail">
+                <h4>Intermediate (HSSC &mdash; 2nd Year) &bull; Govt. College For Men (BIEK)</h4>
+                <p>Focused on Software Engineering fundamentals, Object-Oriented Programming, Web Standards, and Relational Databases.</p>
+              </div>
+            </div>
+
+            <div class="journey-item">
+              <span class="journey-year">2024 &mdash; 2025</span>
+              <div class="journey-detail">
+                <h4>Core Microsoft &amp; Web Stack Foundations</h4>
+                <p>Hands-on mastery of HTML5, CSS3, JavaScript, jQuery, C#, SQL Server queries, and structured XML data handling.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ACT 07. CONTACT FINALE + LIVE KARACHI TIME & QUICK INQUIRY COMPOSER
+    ==================================================================== -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-inner readability-scrim" id="contact-zoom-panel">
+          <div class="live-clock-pill">
+            <span class="status-led"></span>
+            <span id="karachi-clock">Karachi, PK &bull; Local Time</span>
+          </div>
+
+          <h2 class="finale-heading">
+            Let’s build something<br />
+            <em class="serif-accent">remarkable</em> together.
+          </h2>
+
+          <p class="finale-sub">
+            Actively seeking <strong>Junior Full-Stack / Backend Developer</strong> roles, <strong>Software Engineering Internships</strong> (Karachi Onsite, Hybrid, or Remote), and freelance projects.
+          </p>
+
+          <!-- Static-Safe Quick Inquiry Launcher (Builds Pre-Formatted Email Instantly) -->
+          <form class="quick-inquiry-box" id="quick-inquiry-form">
+            <div class="inquiry-topic-row" role="group" aria-label="Inquiry Type">
+              <button type="button" class="topic-chip active" data-topic="Junior Role / Internship">Junior Role / Internship</button>
+              <button type="button" class="topic-chip" data-topic="Full-Stack / AI Project">Full-Stack / AI Project</button>
+              <button type="button" class="topic-chip" data-topic="Backend (.NET / SQL)">Backend (.NET / SQL)</button>
+            </div>
+            <div class="inquiry-inputs">
+              <input type="text" id="inq-name" placeholder="Your Name or Company" aria-label="Your Name or Company" />
+              <input type="text" id="inq-msg" placeholder="Short note (e.g., Interview invite or project scope)" aria-label="Short message" />
+              <button type="submit" class="pill-btn pill-gold">
+                <span>Send Inquiry</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+                </svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="finale-actions">
+            <button type="button" class="pill-btn pill-outline pill-xl magnetic copy-email" data-email="ismailalishah2007@gmail.com">
+              <span class="email-text">ismailalishah2007@gmail.com</span>
+              <span class="copy-tag">Copy Email</span>
+            </button>
+
+            <a href="./assets/resume.html" target="_blank" rel="noopener" class="pill-btn pill-outline pill-xl magnetic">
+              <span>Download 1-Page Resume</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+              </svg>
+            </a>
+          </div>
+
+          <footer class="finale-footer">
+            <div class="footer-links">
+              <a href="https://github.com/ismailshah-dev" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://www.linkedin.com/in/ismailshah-dev/" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="./assets/resume.html" target="_blank" rel="noopener">1-Page Resume</a>
+              <a href="https://ismailshah-dev.github.io/bakers/" target="_blank" rel="noopener">Sweet Heaven Live</a>
+            </div>
+            <div class="footer-copy">&copy; 2026 Ismail Shah &mdash; Karachi, Pakistan</div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
